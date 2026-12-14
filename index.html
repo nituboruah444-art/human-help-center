@@ -3,11 +3,13 @@
 <head>
 <title>Human Help Center</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://socialchain.app https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com; script-src 'self' https://sdk.minepi.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self' https://*.pinet.com https://*.minepi.com">
 <style>
 body{font-family:sans-serif;text-align:center;padding:20px;background:#f0f8ff;margin:0}
 h1{color:#0b6e4f}
 .box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 0 10px #ccc}
-a{display:block;background:#0b6e4f;color:white;padding:12px;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold}
+a,button{display:block;background:#0b6e4f;color:white;padding:12px;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold;border:none;width:90%;cursor:pointer}
 .service{background:#e8f5e9;padding:12px;margin:8px;border-radius:10px}
 </style>
 </head>
@@ -20,9 +22,32 @@ a{display:block;background:#0b6e4f;color:white;padding:12px;margin:10px;border-r
 <div class="service">✅ Education Help</div>
 <div class="service">✅ Food Help</div>
 <div class="service">✅ Support For Needy People</div>
+<p id="status">Please login with Pi to continue</p>
+<button onclick="loginWithPi()">Login with Pi</button>
 <p>If you need help, contact us</p>
 <a href="https://wa.me/919000000000">Contact on WhatsApp</a>
 </div>
 <p>Jogighopa, Assam, India</p>
+<script>
+let sessionToken = null;
+async function loginWithPi(){
+  try{
+    await Pi.init({version:"2.0"});
+    const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
+    document.getElementById("status").innerText = "Verifying...";
+    const res = await fetch("https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({accessToken: auth.accessToken})
+    });
+    const data = await res.json();
+    sessionToken = data.sessionToken;
+    document.getElementById("status").innerText = "Welcome, " + data.user.username + " ✅ Verified";
+  }catch(e){
+    document.getElementById("status").innerText = "Login failed, try again";
+  }
+}
+function onIncompletePaymentFound(payment){ console.log(payment); }
+</script>
 </body>
 </html>
