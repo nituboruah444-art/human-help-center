@@ -1,53 +1,26 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Human Help Center</title>
+<title>Human Help Center - One App, All Help</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://socialchain.app https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com; script-src 'self' https://sdk.minepi.com 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'self' https://*.pinet.com https://*.minepi.com">
 <style>
-body{font-family:sans-serif;text-align:center;padding:20px;background:#f0f8ff;margin:0}
-h1{color:#0b6e4f}
-.box{background:white;padding:20px;border-radius:15px;max-width:500px;margin:auto;box-shadow:0 0 10px #ccc}
-a,button{display:block;background:#0b6e4f;color:white;padding:12px;margin:10px;border-radius:10px;text-decoration:none;font-weight:bold;border:none;width:90%;cursor:pointer}
-.service{background:#e8f5e9;padding:12px;margin:8px;border-radius:10px}
+body{font-family:sans-serif;text-align:center;padding:15px;background:#f0f8ff;margin:0}
+h1{color:#0b6e4f} p{color:#333}
+.box{background:white;padding:15px;border-radius:15px;max-width:550px;margin:10px auto;box-shadow:0 0 10px #ccc}
+a,button{display:block;background:#0b6e4f;color:white;padding:12px;margin:8px auto;border-radius:10px;text-decoration:none;font-weight:bold;border:none;width:90%;cursor:pointer}
+.red{background:#d32f2f} .blue{background:#1976d2} .orange{background:#ef6c00}
+h2{color:#0b6e4f}
 </style>
 </head>
 <body>
 <h1>Human Help Center</h1>
-<p>We are here to help you</p>
-<div class="box">
-<h2>Our Services</h2>
-<div class="service">✅ Health Help</div>
-<div class="service">✅ Education Help</div>
-<div class="service">✅ Food Help</div>
-<div class="service">✅ Support For Needy People</div>
+<p><b>One App, All Help - For The Whole World</b></p>
 <p id="status">Please login with Pi to continue</p>
 <button onclick="loginWithPi()">Login with Pi</button>
-<p>If you need help, contact us</p>
-<a href="https://wa.me/919000000000">Contact on WhatsApp</a>
-</div>
-<p>Jogighopa, Assam, India</p>
-<script>
-let sessionToken = null;
-async function loginWithPi(){
-  try{
-    await Pi.init({version:"2.0"});
-    const auth = await Pi.authenticate(["username"], onIncompletePaymentFound);
-    document.getElementById("status").innerText = "Verifying...";
-    const res = await fetch("https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({accessToken: auth.accessToken})
-    });
-    const data = await res.json();
-    sessionToken = data.sessionToken;
-    document.getElementById("status").innerText = "Welcome, " + data.user.username + " ✅ Verified";
-  }catch(e){
-    document.getElementById("status").innerText = "Login failed, try again";
-  }
-}
-function onIncompletePaymentFound(payment){ console.log(payment); }
-</script>
-</body>
-</html>
+<div class="box"><h2>🚨 Emergency SOS</h2><button class="red" onclick="sos()">SOS - Call Ambulance 108</button><a class="red" href="tel:108">📞 Ambulance - 108</a><a class="red" href="tel:112">📞 Police - 112</a></div>
+<div class="box"><h2>🏥 Health Help</h2><a class="blue" href="https://www.google.com/maps/search/hospital+near+me">🏥 Nearby Hospital</a><a class="blue" href="https://www.google.com/maps/search/pharmacy+near+me">💊 Nearby Pharmacy</a><a class="blue" href="https://www.google.com/maps/search/doctor+near+me">👨‍⚕️ Nearby Doctor</a><a class="blue" href="https://www.google.com/maps/search/blood+donor+near+me">🩸 Blood Donor Finder</a></div>
+<div class="box"><h2>🏛️ Government Schemes</h2><a href="https://www.myscheme.gov.in">Check Govt Schemes</a></div>
+<div class="box"><h2>🚖 Travel</h2><a class="orange" href="https://www.olacabs.com">Ola</a><a class="orange" href="https://www.rapido.bike">Rapido</a><a class="orange" href="https://www.uber.com">Uber</a></div>
+<div class="box"><h2>🍔 Food</h2><a class="orange" href="https://www.zomato.com">Zomato</a><a class="orange" href="https://
